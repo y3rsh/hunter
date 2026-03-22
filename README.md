@@ -1,28 +1,51 @@
 # hunter
 
+Requires **Node.js 22+** (see `.nvmrc`).
+
 ## Project setup
+
 ```
 npm install
 ```
 
-### Compiles and hot-reloads for development
+### Development server (Vite)
+
+```
+npm run dev
+```
+
+Alias:
+
 ```
 npm run serve
 ```
 
-### Compiles and minifies for production
+### Production build
+
 ```
 npm run build
 ```
 
-### Lints and fixes files
+Runs `vue-tsc` project build, then `vite build`. Output is written to `/dist`.
+
+### Typecheck only
+
+```
+npm run typecheck
+```
+
+### Preview production build locally
+
+```
+npm run preview
+```
+
+### Lint
+
 ```
 npm run lint
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+## Stack
 
-# Build output directory
-
-/dist
+Vue 3, Vite 8, TypeScript, ESLint flat config (`eslint.config.mts`).
