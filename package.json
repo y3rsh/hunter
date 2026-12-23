@@ -15,12 +15,16 @@
     "lint": "eslint . --fix"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "three": "^0.188.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
     "@tsconfig/node22": "^22.0.0",
     "@types/node": "^22.10.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-vue": "^6.0.5",
     "@vue/tsconfig": "^0.9.0",
     "eslint": "^9.17.0",
