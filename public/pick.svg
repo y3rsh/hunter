@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <path id="pick" d="M3 3C5 1 20 4 26 9C32 14 29 20 25 25S14 32 9 26C4 20 1 5 3 3Z"/>
+  </defs>
+  <use href="#pick" stroke="white" stroke-width="4"/>
+  <use href="#pick" fill="#ff5025" stroke="#151512" stroke-width="2"/>
+  <path fill="#151512" d="M17 8Q18 16 25 17Q18 18 17 25Q16 18 9 17Q16 16 17 8"/>
+  <path d="M6 6Q13 7 18 9" fill="none" stroke="#fff4d9" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

@@ -282,3 +282,40 @@ footer {
     transition: none !important;
   }
 }
+
+@media (any-pointer: fine) {
+  :root {
+    --pick: url("/pick.svg") 3 3, auto;
+    cursor: var(--pick);
+  }
+  a, button {
+    cursor: var(--pick);
+  }
+}
+
+.intro {
+  position: relative;
+  isolation: isolate;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/cancer.svg") center / contain no-repeat;
+  width: 24%;
+  aspect-ratio: 9 / 10;
+  right: 4%;
+  bottom: -10%;
+  transform: rotate(-28deg);
+  opacity: 0.34;
+}
+@media (max-width: 760px) {
+  .intro::before {
+    width: 21%;
+    bottom: -18%;
+    right: auto;
+    left: -1%;
+    transform: rotate(-12deg);
+  }
+}

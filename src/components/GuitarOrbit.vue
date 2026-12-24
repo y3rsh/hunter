@@ -219,12 +219,12 @@ onMounted(async () => {
 .stage {
   overflow: clip;
   touch-action: pan-y pinch-zoom;
-  cursor: grab;
+  cursor: var(--pick, grab);
   border-radius: 50%;
   user-select: none;
 }
 .stage:active {
-  cursor: grabbing;
+  cursor: var(--pick, grabbing);
 }
 .stage :deep(canvas),
 .stage img {
