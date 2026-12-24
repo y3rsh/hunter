@@ -17,13 +17,14 @@ function bodyShape(blue: boolean) {
     s.bezierCurveTo(93, 177, 60, 148, 73, 111);
     s.bezierCurveTo(101, 50, 92, -3, 0, 0);
   } else {
-    s.bezierCurveTo(-103, -3, -98, 58, -71, 111);
-    s.bezierCurveTo(-54, 154, -107, 211, -52, 216);
-    s.bezierCurveTo(-29, 218, -29, 202, 0, 202);
-    s.lineTo(15, 202);
-    s.bezierCurveTo(31, 153, 53, 180, 56, 205);
-    s.bezierCurveTo(102, 213, 55, 150, 74, 110);
-    s.bezierCurveTo(104, 31, 82, -4, 0, 0);
+    s.bezierCurveTo(-93, -2, -100, 51, -67, 113);
+    s.bezierCurveTo(-44, 155, -84, 173, -68, 206);
+    s.bezierCurveTo(-51, 232, -27, 207, -13, 207);
+    s.lineTo(14, 207);
+    s.bezierCurveTo(11, 168, 44, 165, 51, 201);
+    s.bezierCurveTo(58, 226, 79, 206, 72, 180);
+    s.bezierCurveTo(67, 154, 50, 146, 69, 109);
+    s.bezierCurveTo(102, 50, 87, -3, 0, 0);
   }
   return s;
 }
@@ -67,16 +68,43 @@ function finish(blue: boolean) {
       ctx.stroke();
     }
   } else {
-    const stain = ctx.createRadialGradient(255, 220, 15, 250, 260, 285);
-    ["#ff83e4", "#e845c6", "#9b42dc", "#4b188d"].forEach((color, i) =>
+    const stain = ctx.createRadialGradient(287, 293, 10, 268, 279, 265);
+    ["#975161", "#713b51", "#4b2844", "#27172e"].forEach((color, i) =>
       stain.addColorStop(i / 3, color),
     );
     ctx.fillStyle = stain;
     ctx.fillRect(0, 0, 512, 512);
     for (let x = 0; x < 512; x += 2) {
       ctx.fillStyle =
-        "rgba(49,13,97," + (0.065 + 0.055 * Math.sin(x * 0.84)) + ")";
+        "rgba(18,7,26," + (0.065 + 0.055 * Math.sin(x * 0.84)) + ")";
       ctx.fillRect(x, 0, 1, 512);
+    }
+    // Seed the metallic flecks so the finish stays consistent across renders.
+    let seed = 712;
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    // Broken horizontal figuring beneath the fine copper and violet flecks.
+    for (let i = 0; i < 4600; i++) {
+      const x = random() * 512,
+        y = random() * 512;
+      ctx.globalAlpha = 0.05 + random() * 0.21;
+      ctx.fillStyle = random() < 0.5 ? "#ffbd9a" : "#1c0b2b";
+      ctx.fillRect(
+        x,
+        y + Math.sin(x / 22) * 3,
+        3 + random() * 26,
+        1 + random() * 5,
+      );
+    }
+    for (let i = 0; i < 21000; i++) {
+      const x = random() * 512,
+        y = random() * 512;
+      const size = 0.7 + random() ** 4 * 3.6;
+      ctx.globalAlpha = 0.1 + random() ** 3 * 0.65;
+      ctx.fillStyle = random() < 0.5 ? "#ffba9b" : "#d6aed8";
+      ctx.fillRect(x, y, size, size);
     }
   }
   const map = new T.CanvasTexture(canvas);
@@ -141,7 +169,7 @@ export function guitar(blue: boolean) {
     // Two stepped rims keep the silhouette legible against the stars.
     for (const [size, tone] of [
       [3, ink],
-      [5, blue ? "#bdffff" : "#ffcfef"],
+      [5, blue ? "#bdffff" : "#dbbddf"],
     ] as const) {
       const rim = new T.ExtrudeGeometry(shape, {
         depth,
@@ -153,69 +181,102 @@ export function guitar(blue: boolean) {
       model.add(new T.Mesh(rim, new T.MeshBasicMaterial({ color: tone })));
     }
   }
-  outlined(bodyShape(blue), 20, blue ? "#2250ad" : "#69158c", finish(blue));
+  outlined(bodyShape(blue), 20, blue ? "#2250ad" : "#241322", finish(blue));
   const head = new T.Shape();
   head.moveTo(-12, 435);
-  head.lineTo(-17, 450);
-  head.lineTo(-17, 505);
-  head.quadraticCurveTo(-18, 527, blue ? 23 : 9, 531);
-  head.bezierCurveTo(blue ? 8 : 38, 505, 2, 475, 13, 437);
+  if (blue) {
+    head.lineTo(-17, 450);
+    head.lineTo(-17, 505);
+    head.quadraticCurveTo(-18, 527, 23, 531);
+    head.bezierCurveTo(8, 505, 2, 475, 13, 437);
+  } else {
+    head.lineTo(-19, 445);
+    head.lineTo(0, 520);
+    head.bezierCurveTo(4, 539, 30, 530, 17, 506);
+    head.bezierCurveTo(26, 484, 10, 465, 13, 435);
+  }
   head.closePath();
-  outlined(head, 10, blue ? "#2158cd" : "#faa95d");
+  outlined(head, 10, blue ? "#2158cd" : "#a95332");
   bar(0, 303, 2, 34, 270, 10, ink);
-  bar(0, 303, 7, 29, 270, 2, blue ? "#392038" : "#ffbd6f");
-  for (const x of [-16, 16]) bar(x, 304, 6, 2, 269, 4, ivory);
-  for (let n = 0; n <= 24; n++) {
+  bar(0, 303, 7, 29, 270, 2, blue ? "#392038" : "#dd9260");
+  for (const x of [-16, 16])
+    bar(x, 304, 6, 2, 269, 4, blue ? ivory : "#ae603b");
+  for (let n = 0; n <= (blue ? 24 : 22); n++) {
     const y = 80 + 358 * Math.pow(2, -n / 12);
-    bar(0, y, 9, 30, n ? 1.45 : 5, 2, n ? "#e5d7b8" : ivory);
+    bar(
+      0,
+      y,
+      9,
+      30,
+      n ? 1.45 : 5,
+      2,
+      n ? (blue ? "#e5d7b8" : "#754438") : ivory,
+    );
     if ([3, 5, 7, 9, 12, 15, 17, 19, 21, 24].includes(n)) {
       for (const x of n % 12 ? [0] : [-6, 6])
         dot(x, y + (y - 80) * 0.029, 9, 2, blue ? ivory : ink);
     }
   }
-  for (const y of [107, 151]) {
-    bar(0, y, 4, 51, 26, 6, ink);
-    for (const offset of [-5, 5]) {
-      bar(
-        0,
-        y + offset,
-        8,
-        44,
-        10,
-        3,
-        blue ? (y === 107 ? "#ff143c" : "#299aff") : y === 107 ? ink : ivory,
-      );
-      for (let n = 0; n < 6; n++)
-        dot(n * 5 - 12.5, y + offset, 10, 1.65, blue ? ivory : "#8b6681");
+  if (blue) {
+    for (const y of [107, 151]) {
+      bar(0, y, 4, 51, 26, 6, ink);
+      for (const offset of [-5, 5]) {
+        bar(0, y + offset, 8, 44, 10, 3, y === 107 ? "#ff143c" : "#299aff");
+        for (let n = 0; n < 6; n++)
+          dot(n * 5 - 12.5, y + offset, 10, 1.65, ivory);
+      }
     }
+    bar(0, 77, 5, 44, 19, 6, ink);
+    bar(0, 77, 9, 41, 16, 3, brass);
+  } else {
+    // Black single-coils, bridge plate and the separate vertical control plate.
+    bar(0, 161, 5, 38, 11, 5, ink);
+    bar(0, 165, 9, 34, 1.5, 2, "#bab7ca");
+    for (const x of [-17, 17]) dot(x, 161, 9, 1.5, ivory);
+    bar(0, 91, 5, 43, 49, 5, "#c7bdd1");
+    bar(0, 91, 8, 40, 46, 2, "#504655");
+    part(new T.BoxGeometry(37, 10, 2).rotateZ(-0.32), ink, 0, 99, 10);
+    for (let x = -12.5; x <= 12.5; x += 5) {
+      dot(x, 99 - x * 0.33, 11, 1.5, ivory);
+    }
+    bar(49, 74, 4, 18, 68, 4, ink);
+    for (const y of [40, 108]) dot(49, y, 5, 9, ink);
+    bar(49, 98, 7, 2, 22, 2, "#e4b597");
+    dot(49, 91, 9, 3, "#686070");
   }
-  bar(0, 77, 5, 44, 19, 6, ink);
-  bar(0, 77, 9, 41, 16, 3, blue ? brass : "#d9dbff");
   for (let n = 0; n < 6; n++) {
     const y = 451 + n * 12,
       x = n * 5 - 12.5;
-    bar(-20, y, -4, 16, 6, 6, brass);
-    dot(-10, y, 4, 4, ink);
-    dot(-10, y, 6, 2.6, ivory);
-    bar(x, 78, 11, 3, 12, 2, "#83543f");
+    const post = blue ? -10 : -10 + n * 3;
+    bar(post - 10, y, -4, 16, 6, 6, blue ? brass : ink);
+    dot(post, y, 4, 4, ink);
+    dot(post, y, 6, 2.6, ivory);
+    bar(x, 78, 11, 3, 12, 2, blue ? "#83543f" : "#cfac72");
     bar(x, 259, 12, 0.8, 362, 1, "#fffbe8");
     part(
-      new T.BoxGeometry(0.85, Math.hypot(y - 438, x + 10), 1).rotateZ(
-        Math.atan2(x + 10, y - 438),
+      new T.BoxGeometry(0.85, Math.hypot(y - 438, x - post), 1).rotateZ(
+        Math.atan2(x - post, y - 438),
       ),
       ivory,
-      (x - 10) / 2,
+      (x + post) / 2,
       (y + 438) / 2,
       11,
     );
   }
-  for (const [x, y] of [
-    [42, 90],
-    [52, 60],
-  ] as const) {
+  const controls = blue
+    ? ([
+        [42, 90],
+        [52, 60],
+      ] as const)
+    : ([
+        [49, 74],
+        [49, 45],
+      ] as const);
+  for (const [x, y] of controls) {
     dot(x, y, 5, 9, ink);
-    dot(x, y, 7, 6, brass);
-    dot(x - 2, y + 2, 9, 2, ivory);
+    dot(x, y, 7, 6, blue ? brass : "#b8bccd");
+    if (!blue) dot(x, y - 1, 9, 5, "#282333");
+    dot(x - 2, y + 2, 10, 2, ivory);
   }
   const merged = mergeGeometries(parts);
   model.add(
