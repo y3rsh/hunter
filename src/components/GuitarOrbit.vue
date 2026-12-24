@@ -156,7 +156,7 @@ onMounted(async () => {
       ref="stage"
       class="stage"
       role="img"
-      aria-label="Hunter’s blue marbled and purple electric guitars orbiting a spiral galaxy"
+      aria-label="Hunter’s blue marbled and purple electric guitars orbiting a spiral galaxy with the Cancer constellation behind them"
     >
       <img
         src="/guitars.webp"
@@ -202,7 +202,9 @@ onMounted(async () => {
 }
 .orbit::before {
   content: "";
-  background: url(/galaxy.webp) center/contain no-repeat;
+  background:
+    url(/cancer.svg) 39% 20% / 21% auto no-repeat,
+    url(/galaxy.webp) center / contain no-repeat;
   animation: float 10s ease-in-out infinite alternate;
 }
 @keyframes float {

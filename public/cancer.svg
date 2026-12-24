@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="200" viewBox="0 0 180 200" fill="#343676">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="200" viewBox="0 0 180 200" fill="#fff">
   <defs>
     <path id="star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
   </defs>
   <!-- Iota, Gamma and Delta Cancri branch toward Acubens and Altarf. -->
-  <path d="M75 13 63 74 61 102 17 165M61 102 154 184" fill="none" stroke="#343676" stroke-opacity=".55" stroke-width="1.25"/>
+  <path d="M75 13 63 74 61 102 17 165M61 102 154 184" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
   <use href="#star" x="75" y="13"/>
   <circle cx="63" cy="74" r="3.5"/>
   <use href="#star" x="61" y="102"/>
