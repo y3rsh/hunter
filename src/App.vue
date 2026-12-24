@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import "@fontsource/barlow-condensed/latin-800.css";
 import "@fontsource/space-grotesk/latin-600.css";
-import RecordPlayer from "./components/RecordPlayer.vue";
+import GuitarOrbit from "./components/GuitarOrbit.vue";
 import "./style.css";
 
 const channel = "https://www.youtube.com/@huntaro13";
@@ -93,7 +93,7 @@ function move(direction: number) {
           rel="noopener"
         ><svg><use href="#play" /></svg>Listen on YouTube</a>
       </div>
-      <RecordPlayer />
+      <GuitarOrbit />
     </section>
     <section id="music">
       <div class="section-heading">
